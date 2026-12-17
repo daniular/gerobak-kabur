@@ -944,10 +944,10 @@
           btnDuck.addEventListener(ev, function () { setDuck(false); });
         });
 
-        // Support: outbound navigation to saweria.co is blocked by the share
-        // page's CSP (net::ERR_BLOCKED_BY_CSP), so the button never navigates.
-        // It opens an in-game panel with a QR code for the Saweria URL plus a
-        // copy-link button, which works from the start and game-over screens.
+        // Support (GitHub Pages version): navigate in the SAME tab.
+        // window.open(..., "_blank") is silently blocked in in-app browsers
+        // (Muse share view, TikTok webview), which made this button look dead.
+        // Same-tab navigation works everywhere; Back returns to the game.
         var screenSupport = document.getElementById("screen-support");
         var btnCopyLink = document.getElementById("btn-copy-link");
         var copyFeedback = document.getElementById("copy-feedback");
@@ -975,7 +975,7 @@
             btn.addEventListener("click", function (e) {
               e.preventDefault();
               e.stopPropagation();
-              window.open(SAWERIA, "_blank", "noopener");
+              window.location.assign(SAWERIA);
             });
           })(saweriaBtns[si]);
         }
